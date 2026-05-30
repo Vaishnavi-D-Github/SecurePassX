@@ -1,0 +1,60 @@
+<section class="panel panel-large" id="attack-panel">
+    <div class="panel-heading">
+        <div>
+            <p class="panel-kicker">Module C</p>
+            <h2>Hash based Cracking Console</h2>
+        </div>
+        <span class="status-pill alert" id="attack-status">Bounded educational simulation</span>
+    </div>
+
+    <div class="attack-controls">
+        <div>
+            <label class="field-label" for="targethash">Target hash</label>
+            <input type="text" id="targethash" class="cyber-input" placeholder="Paste a 64-character SHA-256 hash">
+        </div>
+        <div>
+            <label class="field-label" for="detected-algorithm">Detected algorithm</label>
+            <div class="detector-box" id="detected-algorithm">Awaiting input</div>
+        </div>
+        <div>
+            <label class="field-label" for="mode">Attack mode</label>
+            <select id="mode" class="cyber-select">
+                <option value="auto">Combined demo</option>
+                <option value="dictionary">Dictionary attack</option>
+                <option value="rule">Rule-based attack</option>
+                <option value="mask">Pattern-mask attack</option>
+                <option value="bruteforce">Expanded brute-force simulation</option>
+            </select>
+        </div>
+        <div class="attack-action">
+            <button class="cyber-button danger" id="attack-button" type="button">Launch Simulation</button>
+        </div>
+    </div>
+
+    <div class="result-grid">
+        <article class="result-card">
+            <span>Attack result</span>
+            <strong id="attackresult">-</strong>
+        </article>
+        <article class="result-card">
+            <span>Recovered password</span>
+            <strong id="recovered-password">-</strong>
+        </article>
+        <article class="result-card">
+            <span>Total attempts</span>
+            <strong id="attempt-count">-</strong>
+        </article>
+        <article class="result-card">
+            <span>Time taken</span>
+            <strong id="attack-duration">-</strong>
+        </article>
+    </div>
+
+    <div class="console-wrap">
+        <div class="console-header">
+            <span>Attack Visualization</span>
+            <span class="blink-dot"></span>
+        </div>
+        <pre id="attack-console" class="console-output">Attack console idle. Generate a SHA-256 hash and launch a controlled simulation.</pre>
+    </div>
+</section>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-shell">
+    <section class="hero container">
+        {% include "partials/_hero.html" %}
+    </section>
+
+    <main class="container dashboard-grid">
+        {% include "partials/_analyzer.html" %}
+        {% include "partials/_hash_lab.html" %}
+        {% include "partials/_attack_console.html" %}
+        {% include "partials/_model_panel.html" %}
+        {% include "partials/_security_brief.html" %}
+        {% include "partials/_logs.html" %}
+    </main>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container page-section">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Module 1 to 4</p>
+                <h1>Password Input, Features, Rules, and ML</h1>
+            </div>
+            <span class="status-pill" id="analyzer-status">Awaiting password input</span>
+        </div>
+        <div class="control-row">
+            <input id="password-input" class="cyber-input" type="password" placeholder="Enter password">
+            <button id="toggle-password" class="cyber-button" type="button">Show</button>
+            <button id="analyze-button" class="cyber-button primary" type="button">Analyze Password</button>
+            <button id="report-button" class="cyber-button" type="button">Generate PDF Report</button>
+        </div>
+    </div>
+</section>
+
+<section class="container page-grid analyzer-grid">
+    <article class="panel">
+        <p class="eyebrow">Feature Extraction</p>
+        <h2>Feature Summary</h2>
+        <div class="data-grid" id="feature-grid"></div>
+    </article>
+    <article class="panel">
+        <p class="eyebrow">Rule Engine</p>
+        <h2>Rule-Based Analysis</h2>
+        <div class="score-strip">
+            <div><span>Strength</span><strong id="rule-strength">-</strong></div>
+            <div><span>Security Score</span><strong id="rule-score">-</strong></div>
+            <div><span>Entropy</span><strong id="entropy-value">-</strong></div>
+            <div><span>Crack Time</span><strong id="crack-time">-</strong></div>
+        </div>
+        <div class="data-grid" id="rule-breakdown"></div>
+    </article>
+    <article class="panel">
+        <p class="eyebrow">Machine Learning</p>
+        <h2>Random Forest Prediction</h2>
+        <div class="data-grid" id="ml-grid"></div>
+        <div class="probability-list" id="ml-probabilities"></div>
+    </article>
+    <article class="panel">
+        <p class="eyebrow">Recommendations</p>
+        <h2>Security Recommendation Engine</h2>
+        <ul class="signal-list" id="recommendations-list"></ul>
+    </article>
+</section>
+
+<section class="container">
+    <div class="panel">
+        <p class="eyebrow">Workflow Bridge</p>
+        <h2>Continue the analysis</h2>
+        <div class="tag-row">
+            <a class="cyber-link" href="{{ url_for('hash_lab_page') }}">Send password to Hash Lab</a>
+            <a class="cyber-link" href="{{ url_for('attack_demo_page') }}">Send password to Attack Demo</a>
+            <a class="cyber-link" href="{{ url_for('analytics_page') }}">Review analytics</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container page-section">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Module 11</p>
+                <h1>Dashboard Analytics and Reports</h1>
+            </div>
+            <span class="status-pill" id="analytics-status">Loading metrics</span>
+        </div>
+        <div class="metrics-panel inline-metrics">
+            <div class="metric-box">
+                <span>Model Accuracy</span>
+                <strong id="model-accuracy">-</strong>
+            </div>
+            <div class="metric-box">
+                <span>Dataset Size</span>
+                <strong id="dataset-size">-</strong>
+            </div>
+            <div class="metric-box">
+                <span>Attacks Run</span>
+                <strong id="analytics-attacks">-</strong>
+            </div>
+            <div class="metric-box">
+                <span>Updated</span>
+                <strong id="analytics-updated">-</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container page-grid">
+    <article class="panel">
+        <p class="eyebrow">Strength Distribution</p>
+        <h2>Password Results</h2>
+        <canvas id="strength-chart" height="260"></canvas>
+    </article>
+    <article class="panel">
+        <p class="eyebrow">Training Dataset</p>
+        <h2>Synthetic Class Balance</h2>
+        <canvas id="dataset-chart" height="260"></canvas>
+    </article>
+    <article class="panel panel-span-2">
+        <p class="eyebrow">Generated Reports</p>
+        <h2>Downloadable PDFs</h2>
+        <div id="report-list" class="stack-column"></div>
+    </article>
+</section>
+{% endblock %}

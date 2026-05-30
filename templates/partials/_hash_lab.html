@@ -1,0 +1,35 @@
+<section class="panel" id="hash-panel">
+    <div class="panel-heading">
+        <div>
+            <p class="panel-kicker">Module B</p>
+            <h2>Hash Generation Lab</h2>
+        </div>
+        <span class="status-pill subtle">One-way hashing demo</span>
+    </div>
+
+    <label class="field-label" for="hashinput">Text or password sample</label>
+    <div class="stacked-input">
+        <input type="text" id="hashinput" class="cyber-input" placeholder="Generate MD5, SHA-1, and SHA-256 digests">
+        <button class="cyber-button primary" id="hash-button" type="button">Generate Hashes</button>
+    </div>
+
+    <div class="hash-output">
+        <div class="hash-card">
+            <span>MD5</span>
+            <code id="md5">-</code>
+        </div>
+        <div class="hash-card">
+            <span>SHA-1</span>
+            <code id="sha1">-</code>
+        </div>
+        <div class="hash-card hash-card-wide">
+            <span>SHA-256</span>
+            <code id="sha256">-</code>
+        </div>
+    </div>
+
+    <div class="subpanel">
+        <h3>SHA-256 Demonstration</h3>
+        <ul id="hash-steps" class="signal-list compact"></ul>
+    </div>
+</section>

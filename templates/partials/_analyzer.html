@@ -1,0 +1,66 @@
+<section class="panel panel-large" id="analyzer-panel">
+    <div class="panel-heading">
+        <div>
+            <p class="panel-kicker">Module A</p>
+            <h2>Password Strength Analyzer</h2>
+        </div>
+        <span class="status-pill" id="live-status">Awaiting password input</span>
+    </div>
+
+    <label class="field-label" for="password">Enter password</label>
+    <div class="input-row">
+        <input type="password" id="password" class="cyber-input" placeholder="Enter a password for live security analysis">
+        <button class="cyber-button" id="toggle-password" type="button">Show</button>
+        <button class="cyber-button primary" id="analyze-button" type="button">Analyze & Learn</button>
+    </div>
+
+    <div class="meter-wrap">
+        <div class="meter-track">
+            <div class="meter-fill" id="score-fill"></div>
+        </div>
+        <div class="meter-labels">
+            <span>Weak</span>
+            <span>Moderate</span>
+            <span>Strong</span>
+        </div>
+    </div>
+
+    <div class="result-grid">
+        <article class="result-card">
+            <span>Security level</span>
+            <strong id="strength">-</strong>
+        </article>
+        <article class="result-card">
+            <span>Strength score</span>
+            <strong id="score">-</strong>
+        </article>
+        <article class="result-card">
+            <span>Entropy</span>
+            <strong id="entropy">-</strong>
+        </article>
+        <article class="result-card">
+            <span>Estimated crack time</span>
+            <strong id="cracktime">-</strong>
+        </article>
+    </div>
+
+    <div class="criteria-grid">
+        <div class="check-card" id="criterion-length">12+ characters</div>
+        <div class="check-card" id="criterion-uppercase">Uppercase letters</div>
+        <div class="check-card" id="criterion-lowercase">Lowercase letters</div>
+        <div class="check-card" id="criterion-numbers">Numbers</div>
+        <div class="check-card" id="criterion-symbols">Special symbols</div>
+        <div class="check-card" id="criterion-pattern_safe">No obvious weak patterns</div>
+    </div>
+
+    <div class="analysis-columns">
+        <div class="subpanel">
+            <h3>Findings</h3>
+            <ul id="findings" class="signal-list"></ul>
+        </div>
+        <div class="subpanel">
+            <h3>Recommendations</h3>
+            <ul id="recommendations" class="signal-list"></ul>
+        </div>
+    </div>
+</section>

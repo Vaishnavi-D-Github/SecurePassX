@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container page-section">
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Module 8 to 10</p>
+                <h1>Smart Attack Generator and Hash Cracking Demonstration</h1>
+            </div>
+            <span class="status-pill alert" id="attack-status">Educational demo only</span>
+        </div>
+        <div class="stack-column gap-lg">
+            <div class="control-row">
+                <input id="attack-seed-input" class="cyber-input" type="text" placeholder="Seed password for smart attack generation">
+                <button id="smart-attack-button" class="cyber-button" type="button">Generate Candidates</button>
+            </div>
+            <div class="control-row">
+                <input id="target-hash-input" class="cyber-input" type="text" placeholder="Paste target MD5, SHA-1, or SHA-256 hash">
+                <button id="crack-button" class="cyber-button danger" type="button">Run Attack</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container page-grid">
+    <article class="panel">
+        <p class="eyebrow">Smart Attack Generator</p>
+        <h2>Detected Pattern and Candidates</h2>
+        <div class="score-strip compact">
+            <div><span>Pattern Type</span><strong id="pattern-type">-</strong></div>
+            <div><span>Base Token</span><strong id="pattern-base">-</strong></div>
+        </div>
+        <ul class="signal-list" id="smart-candidates"></ul>
+    </article>
+    <article class="panel panel-span-2">
+        <p class="eyebrow">Hash Cracking Demo</p>
+        <h2>Attack Phases</h2>
+        <div class="score-strip compact">
+            <div><span>Attack Result</span><strong id="attack-result">-</strong></div>
+            <div><span>Recovered Password</span><strong id="recovered-password">-</strong></div>
+            <div><span>Time Taken</span><strong id="attack-time">-</strong></div>
+            <div><span>Algorithm</span><strong id="attack-algorithm">-</strong></div>
+        </div>
+        <div class="console-box" id="attack-console">Attack console idle.</div>
+    </article>
+</section>
+
+<section class="container page-grid">
+    <article class="panel">
+        <p class="eyebrow">Attack Explanation</p>
+        <h2>Why it cracked</h2>
+        <ul class="signal-list" id="attack-explanation"></ul>
+    </article>
+    <article class="panel panel-span-2">
+        <p class="eyebrow">Attack Logging</p>
+        <h2>Recent Attack Logs</h2>
+        <div id="attack-log-list" class="stack-column"></div>
+    </article>
+</section>
+{% endblock %}
