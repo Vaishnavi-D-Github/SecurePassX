@@ -1,66 +1,89 @@
 {% extends "base.html" %}
 
 {% block content %}
-<section class="container hero-grid">
-    <div class="panel hero-panel">
-        <p class="eyebrow">Mission Control</p>
-        <h1>Learn password defense, hashing, and cracking patterns without collapsing everything into one page.</h1>
-        <p class="lead-copy">
-            This project combines rule-based analysis, machine learning prediction, SHA-256 walkthroughs,
-            smart attack generation, bounded cracking demos, security recommendations, and downloadable reports.
-        </p>
-        <div class="tag-row">
-            <span>Rule Engine</span>
-            <span>Random Forest</span>
-            <span>SHA-256 Visualizer</span>
-            <span>Attack Logging</span>
-            <span>PDF Reports</span>
+<section class="container hero-grid landing-hero">
+    <div class="panel hero-panel glass-panel">
+        <div class="hero-visual" aria-hidden="true">
+            <div class="hero-orb"></div>
+            <div class="hero-silhouette"></div>
+        </div>
+        <div class="hero-content">
+            <p class="eyebrow pulse-label">Mission Control · Neural Defense Grid</p>
+            <h1>Advanced password intelligence for the <span class="text-glow">zero-trust</span> era</h1>
+            <p class="lead-copy">
+                Rule-based analysis, machine learning prediction, SHA-256 walkthroughs,
+                smart attack generation, bounded cracking demos, security recommendations, and downloadable reports —
+                unified in one AI-powered security command center.
+            </p>
+            <div class="tag-row">
+                <span>Rule Engine</span>
+                <span>Random Forest</span>
+                <span>SHA-256 Visualizer</span>
+                <span>Attack Logging</span>
+                <span>PDF Reports</span>
+            </div>
+            <div class="hero-cta-row">
+                <a class="cyber-button primary glow-btn" href="{{ url_for('analyzer_page') }}">Launch Analyzer</a>
+                <a class="cyber-button ghost-btn" href="{{ url_for('hash_lab_page') }}">Open Hash Lab</a>
+            </div>
         </div>
     </div>
-    <div class="panel metrics-panel">
-        <div class="metric-box">
-            <span>Passwords Analyzed</span>
-            <strong id="metric-analyzed">0</strong>
-        </div>
-        <div class="metric-box">
-            <span>Attacks Run</span>
-            <strong id="metric-attacks">0</strong>
-        </div>
-        <div class="metric-box">
-            <span>Average Entropy</span>
-            <strong id="metric-entropy">0</strong>
-        </div>
-        <div class="metric-box">
-            <span>Reports Generated</span>
-            <strong id="metric-reports">0</strong>
+    <div class="panel metrics-panel glass-panel metrics-glow">
+        <p class="eyebrow">Live Telemetry</p>
+        <h2 class="metrics-title">Security Operations Snapshot</h2>
+        <div class="metrics-panel-inner">
+            <div class="metric-box">
+                <span class="metric-icon metric-icon--scan" aria-hidden="true"></span>
+                <span>Passwords Analyzed</span>
+                <strong id="metric-analyzed">0</strong>
+            </div>
+            <div class="metric-box">
+                <span class="metric-icon metric-icon--strike" aria-hidden="true"></span>
+                <span>Attacks Run</span>
+                <strong id="metric-attacks">0</strong>
+            </div>
+            <div class="metric-box">
+                <span class="metric-icon metric-icon--entropy" aria-hidden="true"></span>
+                <span>Average Entropy</span>
+                <strong id="metric-entropy">0</strong>
+            </div>
+            <div class="metric-box">
+                <span class="metric-icon metric-icon--report" aria-hidden="true"></span>
+                <span>Reports Generated</span>
+                <strong id="metric-reports">0</strong>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="container page-grid">
-    <article class="panel page-card">
-        <p class="eyebrow">Page 1</p>
+<section class="container page-grid module-grid">
+    <article class="panel page-card glass-panel module-card">
+        <div class="module-icon module-icon--analyzer" aria-hidden="true"></div>
+        <p class="eyebrow">Module 01</p>
         <h2>Password Analyzer</h2>
         <p>Feature extraction, rule-based scoring, ML probabilities, entropy, and recommendations.</p>
-        <a class="cyber-link" href="{{ url_for('analyzer_page') }}">Open Analyzer</a>
+        <a class="cyber-link module-cta" href="{{ url_for('analyzer_page') }}">Open Analyzer →</a>
     </article>
-    <article class="panel page-card">
-        <p class="eyebrow">Page 2</p>
+    <article class="panel page-card glass-panel module-card">
+        <div class="module-icon module-icon--hash" aria-hidden="true"></div>
+        <p class="eyebrow">Module 02</p>
         <h2>Hash Lab</h2>
         <p>Generate MD5, SHA-1, SHA-256 and inspect the educational SHA-256 processing stages.</p>
-        <a class="cyber-link" href="{{ url_for('hash_lab_page') }}">Open Hash Lab</a>
+        <a class="cyber-link module-cta" href="{{ url_for('hash_lab_page') }}">Open Hash Lab →</a>
     </article>
-    <article class="panel page-card">
-        <p class="eyebrow">Page 3</p>
+    <article class="panel page-card glass-panel module-card">
+        <div class="module-icon module-icon--attack" aria-hidden="true"></div>
+        <p class="eyebrow">Module 03</p>
         <h2>Attack Demo</h2>
         <p>View smart attack candidates, simulate cracking phases, and inspect attack explanations.</p>
-        <a class="cyber-link" href="{{ url_for('attack_demo_page') }}">Open Attack Demo</a>
+        <a class="cyber-link module-cta" href="{{ url_for('attack_demo_page') }}">Open Attack Demo →</a>
     </article>
-    <article class="panel page-card">
-        <p class="eyebrow">Page 4</p>
-        <h2>Analytics & Reports</h2>
+    <article class="panel page-card glass-panel module-card">
+        <div class="module-icon module-icon--soc" aria-hidden="true"></div>
+        <p class="eyebrow">Module 04</p>
+        <h2>Analytics &amp; Reports</h2>
         <p>Review strength distributions, model status, attack logs, and generated report downloads.</p>
-        <a class="cyber-link" href="{{ url_for('analytics_page') }}">Open Analytics</a>
+        <a class="cyber-link module-cta" href="{{ url_for('analytics_page') }}">Open Analytics →</a>
     </article>
 </section>
 {% endblock %}
