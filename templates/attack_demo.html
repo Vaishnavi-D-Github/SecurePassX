@@ -1,61 +1,94 @@
 {% extends "base.html" %}
 
+{% block title %}Attack Demo — SecurePassX{% endblock %}
+
 {% block content %}
 <section class="container page-section">
-    <div class="panel">
+    <div class="panel command-panel glass-panel attack-command">
         <div class="panel-header">
             <div>
-                <p class="eyebrow">Module 8 to 10</p>
-                <h1>Smart Attack Generator and Hash Cracking Demonstration</h1>
+                <p class="eyebrow">Module 8 to 10 · Offensive Simulation</p>
+                <h1>Smart Attack Generator &amp; Hash Cracking Demo</h1>
+                <p class="section-sub">Dictionary-style candidate generation and bounded ethical cracking simulation</p>
             </div>
-            <span class="status-pill alert" id="attack-status">Educational demo only</span>
+            <span class="status-pill alert status-threat" id="attack-status">Educational demo only</span>
         </div>
         <div class="stack-column gap-lg">
-            <div class="control-row">
-                <input id="attack-seed-input" class="cyber-input" type="text" placeholder="Seed password for smart attack generation">
-                <button id="smart-attack-button" class="cyber-button" type="button">Generate Candidates</button>
+            <div class="attack-phase attack-phase--dict">
+                <p class="phase-label"><span class="blink-dot"></span> Phase 01 · Smart Attack Generation</p>
+                <div class="control-row input-glow-row">
+                    <div class="input-wrap input-wrap--seed">
+                        <input id="attack-seed-input" class="cyber-input" type="text" placeholder="Seed password for smart attack generation">
+                    </div>
+                    <button id="smart-attack-button" class="cyber-button ghost-btn" type="button">Generate Candidates</button>
+                </div>
             </div>
-            <div class="control-row">
-                <input id="target-hash-input" class="cyber-input" type="text" placeholder="Paste target MD5, SHA-1, or SHA-256 hash">
-                <button id="crack-button" class="cyber-button danger" type="button">Run Attack</button>
+            <div class="attack-phase attack-phase--brute">
+                <p class="phase-label"><span class="blink-dot blink-dot--danger"></span> Phase 02 · Hash Cracking Simulation</p>
+                <div class="control-row input-glow-row">
+                    <div class="input-wrap input-wrap--target">
+                        <input id="target-hash-input" class="cyber-input cyber-input--mono" type="text" placeholder="Paste target MD5, SHA-1, or SHA-256 hash">
+                    </div>
+                    <button id="crack-button" class="cyber-button danger glow-btn-danger" type="button">Run Attack</button>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill progress-fill--pulse"></div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="container page-grid">
-    <article class="panel">
+<section class="container page-grid attack-grid">
+    <article class="panel glass-panel dict-panel">
         <p class="eyebrow">Smart Attack Generator</p>
         <h2>Detected Pattern and Candidates</h2>
-        <div class="score-strip compact">
-            <div><span>Pattern Type</span><strong id="pattern-type">-</strong></div>
-            <div><span>Base Token</span><strong id="pattern-base">-</strong></div>
+        <div class="score-strip compact score-strip--glow">
+            <div class="score-cell"><span>Pattern Type</span><strong id="pattern-type">-</strong></div>
+            <div class="score-cell"><span>Base Token</span><strong id="pattern-base">-</strong></div>
         </div>
-        <ul class="signal-list" id="smart-candidates"></ul>
+        <div class="candidate-terminal">
+            <div class="terminal-chrome">
+                <span class="terminal-dot terminal-dot--red"></span>
+                <span class="terminal-dot terminal-dot--yellow"></span>
+                <span class="terminal-dot terminal-dot--green"></span>
+                <span class="terminal-title">candidate_stream.log</span>
+            </div>
+            <ul class="signal-list hacker-list" id="smart-candidates"></ul>
+        </div>
     </article>
-    <article class="panel panel-span-2">
+    <article class="panel panel-span-2 glass-panel crack-panel">
         <p class="eyebrow">Hash Cracking Demo</p>
         <h2>Attack Phases</h2>
-        <div class="score-strip compact">
-            <div><span>Attack Result</span><strong id="attack-result">-</strong></div>
-            <div><span>Recovered Password</span><strong id="recovered-password">-</strong></div>
-            <div><span>Time Taken</span><strong id="attack-time">-</strong></div>
-            <div><span>Algorithm</span><strong id="attack-algorithm">-</strong></div>
+        <div class="score-strip compact score-strip--glow">
+            <div class="score-cell"><span>Attack Result</span><strong id="attack-result">-</strong></div>
+            <div class="score-cell"><span>Recovered Password</span><strong id="recovered-password">-</strong></div>
+            <div class="score-cell"><span>Time Taken</span><strong id="attack-time">-</strong></div>
+            <div class="score-cell"><span>Algorithm</span><strong id="attack-algorithm">-</strong></div>
         </div>
-        <div class="console-box" id="attack-console">Attack console idle.</div>
+        <div class="console-wrap">
+            <div class="terminal-chrome console-chrome">
+                <span class="terminal-dot terminal-dot--red"></span>
+                <span class="terminal-dot terminal-dot--yellow"></span>
+                <span class="terminal-dot terminal-dot--green"></span>
+                <span class="terminal-title">attack_console.exe</span>
+                <span class="console-live"><span class="blink-dot"></span> LIVE</span>
+            </div>
+            <div class="console-box hacker-console" id="attack-console">Attack console idle.</div>
+        </div>
     </article>
 </section>
 
 <section class="container page-grid">
-    <article class="panel">
+    <article class="panel glass-panel">
         <p class="eyebrow">Attack Explanation</p>
         <h2>Why it cracked</h2>
-        <ul class="signal-list" id="attack-explanation"></ul>
+        <ul class="signal-list intel-list" id="attack-explanation"></ul>
     </article>
-    <article class="panel panel-span-2">
+    <article class="panel panel-span-2 glass-panel log-panel-soc">
         <p class="eyebrow">Attack Logging</p>
         <h2>Recent Attack Logs</h2>
-        <div id="attack-log-list" class="stack-column"></div>
+        <div id="attack-log-list" class="stack-column attack-log-stack"></div>
     </article>
 </section>
 {% endblock %}

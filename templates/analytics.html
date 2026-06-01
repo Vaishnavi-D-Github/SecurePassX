@@ -1,29 +1,36 @@
 {% extends "base.html" %}
 
+{% block title %}Analytics — SecurePassX{% endblock %}
+
 {% block content %}
 <section class="container page-section">
-    <div class="panel">
+    <div class="panel command-panel glass-panel soc-header">
         <div class="panel-header">
             <div>
-                <p class="eyebrow">Module 11</p>
-                <h1>Dashboard Analytics and Reports</h1>
+                <p class="eyebrow">Module 11 · Security Operations Center</p>
+                <h1>Dashboard Analytics &amp; Reports</h1>
+                <p class="section-sub">Real-time metrics, model performance, and threat intelligence summaries</p>
             </div>
-            <span class="status-pill" id="analytics-status">Loading metrics</span>
+            <span class="status-pill status-live" id="analytics-status">Loading metrics</span>
         </div>
-        <div class="metrics-panel inline-metrics">
-            <div class="metric-box">
+        <div class="metrics-panel inline-metrics soc-metrics">
+            <div class="metric-box metric-box--soc">
+                <span class="metric-icon metric-icon--ml" aria-hidden="true"></span>
                 <span>Model Accuracy</span>
                 <strong id="model-accuracy">-</strong>
             </div>
-            <div class="metric-box">
+            <div class="metric-box metric-box--soc">
+                <span class="metric-icon metric-icon--data" aria-hidden="true"></span>
                 <span>Dataset Size</span>
                 <strong id="dataset-size">-</strong>
             </div>
-            <div class="metric-box">
+            <div class="metric-box metric-box--soc">
+                <span class="metric-icon metric-icon--strike" aria-hidden="true"></span>
                 <span>Attacks Run</span>
                 <strong id="analytics-attacks">-</strong>
             </div>
-            <div class="metric-box">
+            <div class="metric-box metric-box--soc">
+                <span class="metric-icon metric-icon--clock" aria-hidden="true"></span>
                 <span>Updated</span>
                 <strong id="analytics-updated">-</strong>
             </div>
@@ -31,21 +38,25 @@
     </div>
 </section>
 
-<section class="container page-grid">
-    <article class="panel">
+<section class="container page-grid soc-grid">
+    <article class="panel glass-panel chart-panel">
         <p class="eyebrow">Strength Distribution</p>
         <h2>Password Results</h2>
-        <canvas id="strength-chart" height="260"></canvas>
+        <div class="chart-frame">
+            <canvas id="strength-chart" height="260"></canvas>
+        </div>
     </article>
-    <article class="panel">
+    <article class="panel glass-panel chart-panel">
         <p class="eyebrow">Training Dataset</p>
         <h2>Synthetic Class Balance</h2>
-        <canvas id="dataset-chart" height="260"></canvas>
+        <div class="chart-frame">
+            <canvas id="dataset-chart" height="260"></canvas>
+        </div>
     </article>
-    <article class="panel panel-span-2">
+    <article class="panel panel-span-2 glass-panel reports-soc-panel">
         <p class="eyebrow">Generated Reports</p>
         <h2>Downloadable PDFs</h2>
-        <div id="report-list" class="stack-column"></div>
+        <div id="report-list" class="stack-column report-stack"></div>
     </article>
 </section>
 {% endblock %}

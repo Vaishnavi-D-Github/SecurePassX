@@ -1,58 +1,81 @@
 {% extends "base.html" %}
 
+{% block title %}Password Analyzer — SecurePassX{% endblock %}
+
 {% block content %}
 <section class="container page-section">
-    <div class="panel">
+    <div class="panel command-panel glass-panel">
         <div class="panel-header">
             <div>
-                <p class="eyebrow">Module 1 to 4</p>
-                <h1>Password Input, Features, Rules, and ML</h1>
+                <p class="eyebrow">Module 1 to 4 · Threat Assessment</p>
+                <h1>Password Strength Analyzer</h1>
+                <p class="section-sub">Real-time feature extraction, rule engine scoring, and ML classification</p>
             </div>
-            <span class="status-pill" id="analyzer-status">Awaiting password input</span>
+            <span class="status-pill status-live" id="analyzer-status">Awaiting password input</span>
         </div>
-        <div class="control-row">
-            <input id="password-input" class="cyber-input" type="password" placeholder="Enter password">
-            <button id="toggle-password" class="cyber-button" type="button">Show</button>
-            <button id="analyze-button" class="cyber-button primary" type="button">Analyze Password</button>
-            <button id="report-button" class="cyber-button" type="button">Generate PDF Report</button>
+
+        <div class="analyzer-input-zone">
+            <label class="field-label" for="password-input">Secure credential input</label>
+            <div class="control-row input-glow-row">
+                <div class="input-wrap input-wrap--password">
+                    <input id="password-input" class="cyber-input" type="password" placeholder="Enter password for analysis">
+                </div>
+                <button id="toggle-password" class="cyber-button" type="button">Show</button>
+                <button id="analyze-button" class="cyber-button primary glow-btn" type="button">Analyze Password</button>
+                <button id="report-button" class="cyber-button ghost-btn" type="button">Generate PDF Report</button>
+            </div>
+        </div>
+
+        <div class="strength-viz-row" aria-hidden="true">
+            <div class="radar-gauge">
+                <div class="radar-ring radar-ring--outer"></div>
+                <div class="radar-ring radar-ring--mid"></div>
+                <div class="radar-ring radar-ring--inner"></div>
+                <div class="radar-sweep"></div>
+            </div>
+            <div class="strength-legend">
+                <span class="legend-item legend-weak">Weak</span>
+                <span class="legend-item legend-moderate">Moderate</span>
+                <span class="legend-item legend-strong">Strong</span>
+            </div>
         </div>
     </div>
 </section>
 
 <section class="container page-grid analyzer-grid">
-    <article class="panel">
+    <article class="panel glass-panel">
         <p class="eyebrow">Feature Extraction</p>
         <h2>Feature Summary</h2>
         <div class="data-grid" id="feature-grid"></div>
     </article>
-    <article class="panel">
+    <article class="panel glass-panel">
         <p class="eyebrow">Rule Engine</p>
         <h2>Rule-Based Analysis</h2>
-        <div class="score-strip">
-            <div><span>Strength</span><strong id="rule-strength">-</strong></div>
-            <div><span>Security Score</span><strong id="rule-score">-</strong></div>
-            <div><span>Entropy</span><strong id="entropy-value">-</strong></div>
-            <div><span>Crack Time</span><strong id="crack-time">-</strong></div>
+        <div class="score-strip score-strip--glow">
+            <div class="score-cell"><span>Strength</span><strong id="rule-strength">-</strong></div>
+            <div class="score-cell score-cell--primary"><span>Security Score</span><strong id="rule-score">-</strong></div>
+            <div class="score-cell"><span>Entropy</span><strong id="entropy-value">-</strong></div>
+            <div class="score-cell"><span>Crack Time</span><strong id="crack-time">-</strong></div>
         </div>
         <div class="data-grid" id="rule-breakdown"></div>
     </article>
-    <article class="panel">
+    <article class="panel glass-panel">
         <p class="eyebrow">Machine Learning</p>
         <h2>Random Forest Prediction</h2>
         <div class="data-grid" id="ml-grid"></div>
         <div class="probability-list" id="ml-probabilities"></div>
     </article>
-    <article class="panel">
+    <article class="panel glass-panel">
         <p class="eyebrow">Recommendations</p>
         <h2>Security Recommendation Engine</h2>
-        <ul class="signal-list" id="recommendations-list"></ul>
+        <ul class="signal-list recommendations-panel" id="recommendations-list"></ul>
     </article>
 </section>
 
 <section class="container">
-    <div class="panel">
+    <div class="panel glass-panel bridge-panel">
         <p class="eyebrow">Workflow Bridge</p>
-        <h2>Continue the analysis</h2>
+        <h2>Continue the analysis pipeline</h2>
         <div class="tag-row">
             <a class="cyber-link" href="{{ url_for('hash_lab_page') }}">Send password to Hash Lab</a>
             <a class="cyber-link" href="{{ url_for('attack_demo_page') }}">Send password to Attack Demo</a>

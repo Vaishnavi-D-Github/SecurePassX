@@ -1,53 +1,64 @@
 {% extends "base.html" %}
 
+{% block title %}Hash Lab — SecurePassX{% endblock %}
+
 {% block content %}
 <section class="container page-section">
-    <div class="panel">
+    <div class="panel command-panel glass-panel hash-command">
         <div class="panel-header">
             <div>
-                <p class="eyebrow">Module 5 to 7</p>
-                <h1>Hash Generator and SHA-256 Educational Visualizer</h1>
+                <p class="eyebrow">Module 5 to 7 · Cryptographic Pipeline</p>
+                <h1>Hash Generator &amp; SHA-256 Visualizer</h1>
+                <p class="section-sub">One-way digest generation with step-by-step educational breakdown</p>
             </div>
-            <span class="status-pill subtle" id="hash-status">Ready for hash generation</span>
+            <span class="status-pill subtle status-terminal" id="hash-status">Ready for hash generation</span>
         </div>
-        <div class="control-row">
-            <input id="hash-source-input" class="cyber-input" type="text" placeholder="Enter text or load the analyzed password">
-            <button id="hash-button" class="cyber-button primary" type="button">Generate Hash</button>
+        <div class="control-row input-glow-row">
+            <div class="input-wrap input-wrap--hash">
+                <input id="hash-source-input" class="cyber-input" type="text" placeholder="Enter text or load the analyzed password">
+            </div>
+            <button id="hash-button" class="cyber-button primary glow-btn" type="button">Generate Hash</button>
         </div>
     </div>
 </section>
 
-<section class="container page-grid">
-    <article class="panel">
+<section class="container page-grid hash-lab-grid">
+    <article class="panel glass-panel terminal-panel">
         <p class="eyebrow">Hash Generator</p>
         <h2>Generated Hashes</h2>
-        <div id="hash-cards" class="stack-column"></div>
+        <div class="terminal-chrome">
+            <span class="terminal-dot terminal-dot--red"></span>
+            <span class="terminal-dot terminal-dot--yellow"></span>
+            <span class="terminal-dot terminal-dot--green"></span>
+            <span class="terminal-title">digest_output.sys</span>
+        </div>
+        <div id="hash-cards" class="stack-column hash-output-stack"></div>
     </article>
-    <article class="panel panel-span-2">
+    <article class="panel panel-span-2 glass-panel sha-panel">
         <p class="eyebrow">SHA-256 Stages</p>
         <h2>Educational Visualization</h2>
-        <div class="stage-grid">
-            <div class="stage-card"><span>Stage 1</span><strong id="stage-input">-</strong></div>
-            <div class="stage-card"><span>Stage 4</span><strong id="stage-padding">-</strong></div>
-            <div class="stage-card"><span>Stage 5</span><strong id="stage-blocks">-</strong></div>
-            <div class="stage-card"><span>Stage 7</span><strong id="stage-final-hash">-</strong></div>
+        <div class="stage-grid stage-grid--pipeline">
+            <div class="stage-card stage-card--active"><span>Stage 1 · Input</span><strong id="stage-input">-</strong></div>
+            <div class="stage-card"><span>Stage 4 · Padding</span><strong id="stage-padding">-</strong></div>
+            <div class="stage-card"><span>Stage 5 · Blocks</span><strong id="stage-blocks">-</strong></div>
+            <div class="stage-card stage-card--final"><span>Stage 7 · Final Hash</span><strong id="stage-final-hash">-</strong></div>
         </div>
-        <div class="page-grid two-up">
-            <div class="subpanel">
-                <h3>Stage 2: ASCII Conversion</h3>
-                <div class="code-box" id="ascii-output"></div>
+        <div class="page-grid two-up viz-grid">
+            <div class="subpanel terminal-subpanel">
+                <h3><span class="stage-num">02</span> ASCII Conversion</h3>
+                <div class="code-box terminal-output" id="ascii-output"></div>
             </div>
-            <div class="subpanel">
-                <h3>Stage 3: Binary Conversion</h3>
-                <div class="code-box" id="binary-output"></div>
+            <div class="subpanel terminal-subpanel">
+                <h3><span class="stage-num">03</span> Binary Conversion</h3>
+                <div class="code-box terminal-output" id="binary-output"></div>
             </div>
-            <div class="subpanel">
-                <h3>Stage 6: Compression Rounds</h3>
-                <div class="rounds-grid" id="rounds-output"></div>
+            <div class="subpanel terminal-subpanel">
+                <h3><span class="stage-num">06</span> Compression Rounds</h3>
+                <div class="rounds-grid matrix-grid" id="rounds-output"></div>
             </div>
-            <div class="subpanel">
-                <h3>Block Formation Preview</h3>
-                <div class="code-box" id="blocks-output"></div>
+            <div class="subpanel terminal-subpanel">
+                <h3><span class="stage-num">05</span> Block Formation Preview</h3>
+                <div class="code-box terminal-output" id="blocks-output"></div>
             </div>
         </div>
     </article>
